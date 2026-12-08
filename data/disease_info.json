@@ -1,0 +1,503 @@
+
+{
+  "Apple - Apple scab": {
+    "en": {
+      "name": "Apple Scab",
+      "cause": "Fungal disease caused by Venturia inaequalis.",
+      "symptoms": "Dark olive-green or black spots on leaves and fruits.",
+      "treatment": "Remove infected leaves and fruits. Maintain proper air circulation and use recommended fungicides."
+    },
+    "gu": {
+      "name": "સફરજનનો સ્કેબ રોગ",
+      "cause": "Venturia inaequalis નામની ફૂગથી થતો રોગ.",
+      "symptoms": "પાંદડાં અને ફળો પર ઘેરા લીલા અથવા કાળા ડાઘ જોવા મળે છે.",
+      "treatment": "ચેપગ્રસ્ત પાંદડાં અને ફળો દૂર કરો. હવાની અવરજવર જાળવો અને કૃષિ નિષ્ણાતની સલાહ મુજબ ફૂગનાશકનો ઉપયોગ કરો."
+    },
+    "hi": {
+      "name": "सेब का स्कैब रोग",
+      "cause": "Venturia inaequalis नामक फंगस से होने वाला रोग।",
+      "symptoms": "पत्तियों और फलों पर गहरे हरे या काले धब्बे दिखाई देते हैं।",
+      "treatment": "संक्रमित पत्तियों और फलों को हटा दें। हवा का उचित आवागमन बनाए रखें और कृषि विशेषज्ञ की सलाह से फफूंदनाशक का उपयोग करें।"
+    }
+  },
+  "Apple - Black rot": {
+    "en": {
+      "name": "Apple Black Rot",
+      "cause": "Fungal disease caused by Botryosphaeria obtusa.",
+      "symptoms": "Brown circular leaf spots and dark, rotting fruit lesions.",
+      "treatment": "Remove infected fruits and branches. Prune dead wood and maintain orchard sanitation."
+    },
+    "gu": {
+      "name": "સફરજનનો કાળો સડો",
+      "cause": "Botryosphaeria obtusa નામની ફૂગથી થતો રોગ.",
+      "symptoms": "પાંદડાં પર ગોળ ભૂરા ડાઘ અને ફળો પર કાળા સડેલા ભાગ જોવા મળે છે.",
+      "treatment": "ચેપગ્રસ્ત ફળો અને ડાળીઓ દૂર કરો. સૂકી ડાળીઓ કાપો અને બગીચો સ્વચ્છ રાખો."
+    },
+    "hi": {
+      "name": "सेब का काला सड़न रोग",
+      "cause": "Botryosphaeria obtusa नामक फंगस से होने वाला रोग।",
+      "symptoms": "पत्तियों पर गोल भूरे धब्बे और फलों पर काले सड़े हुए हिस्से दिखाई देते हैं।",
+      "treatment": "संक्रमित फल और शाखाएँ हटा दें। सूखी शाखाओं की छँटाई करें और बगीचे को साफ रखें।"
+    }
+  },
+  "Apple - Cedar apple rust": {
+    "en": {
+      "name": "Apple Cedar Rust",
+      "cause": "Fungal disease caused by Gymnosporangium juniperi-virginianae.",
+      "symptoms": "Bright orange or yellow spots on leaves and sometimes fruits.",
+      "treatment": "Remove severely infected plant parts and manage nearby susceptible juniper hosts. Use recommended fungicides when appropriate."
+    },
+    "gu": {
+      "name": "સફરજનનો સીડર રસ્ટ રોગ",
+      "cause": "Gymnosporangium juniperi-virginianae નામની ફૂગથી થતો રોગ.",
+      "symptoms": "પાંદડાં પર તેજસ્વી નારંગી અથવા પીળા ડાઘ જોવા મળે છે.",
+      "treatment": "વધુ ચેપગ્રસ્ત ભાગો દૂર કરો. નજીકના જુનિપર છોડનું યોગ્ય સંચાલન કરો અને જરૂર મુજબ નિષ્ણાતની સલાહ લો."
+    },
+    "hi": {
+      "name": "सेब का सीडर रस्ट रोग",
+      "cause": "Gymnosporangium juniperi-virginianae नामक फंगस से होने वाला रोग।",
+      "symptoms": "पत्तियों पर चमकीले नारंगी या पीले धब्बे दिखाई देते हैं।",
+      "treatment": "अधिक संक्रमित हिस्सों को हटा दें। आसपास के जुनिपर पौधों का उचित प्रबंधन करें और आवश्यकता होने पर विशेषज्ञ की सलाह लें।"
+    }
+  },
+  "Apple - healthy": {
+    "en": {
+      "name": "Healthy Apple",
+      "cause": "No visible disease detected.",
+      "symptoms": "Leaves appear healthy without typical disease spots or lesions.",
+      "treatment": "Continue proper watering, balanced nutrition, pruning and regular monitoring."
+    },
+    "gu": {
+      "name": "તંદુરસ્ત સફરજનનો છોડ",
+      "cause": "કોઈ દેખાતા રોગના લક્ષણો મળ્યા નથી.",
+      "symptoms": "પાંદડાં સામાન્ય રીતે સ્વસ્થ દેખાય છે અને રોગના ખાસ ડાઘ દેખાતા નથી.",
+      "treatment": "યોગ્ય પાણી, સંતુલિત પોષણ અને નિયમિત દેખરેખ ચાલુ રાખો."
+    },
+    "hi": {
+      "name": "स्वस्थ सेब का पौधा",
+      "cause": "कोई स्पष्ट रोग दिखाई नहीं दिया।",
+      "symptoms": "पत्तियाँ स्वस्थ दिखाई देती हैं और उन पर रोग के विशेष धब्बे नहीं हैं।",
+      "treatment": "उचित सिंचाई, संतुलित पोषण और नियमित निगरानी जारी रखें।"
+    }
+  },
+  "Corn - Cercospora leaf spot Gray leaf spot": {
+    "en": {
+      "name": "Corn Gray Leaf Spot",
+      "cause": "Fungal disease caused by Cercospora species, especially Cercospora zeae-maydis.",
+      "symptoms": "Long rectangular gray or tan lesions between leaf veins.",
+      "treatment": "Remove crop residues where practical, rotate crops and use resistant varieties. Seek local advice for fungicide use."
+    },
+    "gu": {
+      "name": "મકાઈનો ગ્રે લીફ સ્પોટ રોગ",
+      "cause": "Cercospora જાતિની ફૂગથી થતો રોગ.",
+      "symptoms": "પાંદડાંની નસો વચ્ચે લાંબા રાખોડી અથવા ભૂરા ડાઘ જોવા મળે છે.",
+      "treatment": "પાકના અવશેષો દૂર કરો, પાક ફેરબદલી કરો અને રોગપ્રતિકારક જાતો પસંદ કરો."
+    },
+    "hi": {
+      "name": "मक्का का ग्रे लीफ स्पॉट रोग",
+      "cause": "Cercospora प्रजाति के फंगस से होने वाला रोग।",
+      "symptoms": "पत्तियों की नसों के बीच लंबे भूरे या धूसर धब्बे दिखाई देते हैं।",
+      "treatment": "फसल के अवशेष हटाएँ, फसल चक्र अपनाएँ और रोग प्रतिरोधी किस्में उगाएँ।"
+    }
+  },
+  "Corn - Common rust": {
+    "en": {
+      "name": "Corn Common Rust",
+      "cause": "Fungal disease caused by Puccinia sorghi.",
+      "symptoms": "Small reddish-brown raised pustules on both leaf surfaces.",
+      "treatment": "Grow resistant varieties and monitor the crop. Remove heavily infected residues and seek local advice if severe."
+    },
+    "gu": {
+      "name": "મકાઈનો સામાન્ય રસ્ટ રોગ",
+      "cause": "Puccinia sorghi નામની ફૂગથી થતો રોગ.",
+      "symptoms": "પાંદડાંની બંને બાજુ લાલાશ પડતા ભૂરા ઊભા ડાઘ જોવા મળે છે.",
+      "treatment": "રોગપ્રતિકારક જાતો વાવો અને પાકની નિયમિત તપાસ કરો. વધુ ચેપ હોય તો કૃષિ નિષ્ણાતની સલાહ લો."
+    },
+    "hi": {
+      "name": "मक्का का सामान्य रस्ट रोग",
+      "cause": "Puccinia sorghi नामक फंगस से होने वाला रोग।",
+      "symptoms": "पत्तियों की दोनों सतहों पर छोटे लाल-भूरे उभरे हुए धब्बे दिखाई देते हैं।",
+      "treatment": "रोग प्रतिरोधी किस्में उगाएँ और फसल की नियमित जाँच करें। अधिक संक्रमण होने पर कृषि विशेषज्ञ से सलाह लें।"
+    }
+  },
+  "Corn - healthy": {
+    "en": {
+      "name": "Healthy Corn",
+      "cause": "No visible disease detected.",
+      "symptoms": "Leaves appear green and free from typical disease lesions.",
+      "treatment": "Maintain proper irrigation, balanced fertilizer and regular crop monitoring."
+    },
+    "gu": {
+      "name": "તંદુરસ્ત મકાઈનો છોડ",
+      "cause": "કોઈ દેખાતા રોગના લક્ષણો મળ્યા નથી.",
+      "symptoms": "પાંદડાં લીલાં અને સામાન્ય રીતે સ્વસ્થ દેખાય છે.",
+      "treatment": "યોગ્ય સિંચાઈ, સંતુલિત ખાતર અને નિયમિત દેખરેખ રાખો."
+    },
+    "hi": {
+      "name": "स्वस्थ मक्का का पौधा",
+      "cause": "कोई स्पष्ट रोग दिखाई नहीं दिया।",
+      "symptoms": "पत्तियाँ हरी और सामान्य रूप से स्वस्थ दिखाई देती हैं।",
+      "treatment": "उचित सिंचाई, संतुलित उर्वरक और नियमित निगरानी बनाए रखें।"
+    }
+  },
+  "Corn - Northern Leaf Blight": {
+    "en": {
+      "name": "Corn Northern Leaf Blight",
+      "cause": "Fungal disease caused by Exserohilum turcicum.",
+      "symptoms": "Long, cigar-shaped gray-green or tan lesions on leaves.",
+      "treatment": "Use resistant varieties, rotate crops and manage crop residues. Seek local advice for severe infections."
+    },
+    "gu": {
+      "name": "મકાઈનો નોર્ધર્ન લીફ બ્લાઇટ રોગ",
+      "cause": "Exserohilum turcicum નામની ફૂગથી થતો રોગ.",
+      "symptoms": "પાંદડાં પર લાંબા, સિગાર જેવા રાખોડી-લીલા અથવા ભૂરા ડાઘ દેખાય છે.",
+      "treatment": "રોગપ્રતિકારક જાતો વાવો, પાક ફેરબદલી કરો અને પાકના અવશેષોનું યોગ્ય સંચાલન કરો."
+    },
+    "hi": {
+      "name": "मक्का का नॉर्दर्न लीफ ब्लाइट रोग",
+      "cause": "Exserohilum turcicum नामक फंगस से होने वाला रोग।",
+      "symptoms": "पत्तियों पर लंबे सिगार जैसे धूसर-हरे या भूरे धब्बे दिखाई देते हैं।",
+      "treatment": "रोग प्रतिरोधी किस्में उगाएँ, फसल चक्र अपनाएँ और फसल अवशेषों का उचित प्रबंधन करें।"
+    }
+  },
+  "Grape - Black rot": {
+    "en": {
+      "name": "Grape Black Rot",
+      "cause": "Fungal disease caused by Guignardia bidwellii.",
+      "symptoms": "Brown circular leaf spots and shriveled black berries.",
+      "treatment": "Remove infected berries and plant debris. Improve airflow and avoid prolonged leaf wetness."
+    },
+    "gu": {
+      "name": "દ્રાક્ષનો કાળો સડો",
+      "cause": "Guignardia bidwellii નામની ફૂગથી થતો રોગ.",
+      "symptoms": "પાંદડાં પર ગોળ ભૂરા ડાઘ અને દ્રાક્ષના કાળા સુકાયેલા દાણા દેખાય છે.",
+      "treatment": "ચેપગ્રસ્ત દાણા અને છોડના અવશેષો દૂર કરો. હવાની અવરજવર સુધારો અને પાંદડાં લાંબા સમય સુધી ભીનાં ન રહે તેનું ધ્યાન રાખો."
+    },
+    "hi": {
+      "name": "अंगूर का काला सड़न रोग",
+      "cause": "Guignardia bidwellii नामक फंगस से होने वाला रोग।",
+      "symptoms": "पत्तियों पर गोल भूरे धब्बे और काले सिकुड़े हुए अंगूर दिखाई देते हैं।",
+      "treatment": "संक्रमित अंगूर और पौधों के अवशेष हटा दें। हवा का आवागमन बेहतर बनाएँ।"
+    }
+  },
+  "Grape - Esca (Black Measles)": {
+    "en": {
+      "name": "Grape Esca (Black Measles)",
+      "cause": "A complex grapevine trunk disease associated with several fungi.",
+      "symptoms": "Tiger-stripe patterns on leaves, berry spotting and sometimes vine decline.",
+      "treatment": "Prune affected wood during dry weather, disinfect pruning tools and remove severely affected vines with expert guidance."
+    },
+    "gu": {
+      "name": "દ્રાક્ષનો એસ્કા રોગ",
+      "cause": "દ્રાક્ષની વેલમાં અનેક પ્રકારની ફૂગ સાથે સંકળાયેલો રોગ.",
+      "symptoms": "પાંદડાં પર વાઘ જેવી પટ્ટીઓ, દાણા પર ડાઘ અને વેલ નબળી પડવી.",
+      "treatment": "સૂકા હવામાનમાં અસરગ્રસ્ત ડાળીઓ કાપો. કાપવાના સાધનો સાફ કરો અને ગંભીર અસર હોય તો નિષ્ણાતની સલાહ લો."
+    },
+    "hi": {
+      "name": "अंगूर का एस्का रोग",
+      "cause": "अंगूर की बेल में कई प्रकार के फंगस से जुड़ा रोग।",
+      "symptoms": "पत्तियों पर बाघ जैसी धारियाँ, अंगूर पर धब्बे और बेल का कमजोर होना।",
+      "treatment": "सूखे मौसम में प्रभावित शाखाओं की छँटाई करें। औजारों को साफ रखें और गंभीर स्थिति में विशेषज्ञ से सलाह लें।"
+    }
+  },
+  "Grape - healthy": {
+    "en": {
+      "name": "Healthy Grape",
+      "cause": "No visible disease detected.",
+      "symptoms": "Leaves appear healthy without characteristic disease spots.",
+      "treatment": "Maintain proper pruning, irrigation, nutrition and regular monitoring."
+    },
+    "gu": {
+      "name": "તંદુરસ્ત દ્રાક્ષનો છોડ",
+      "cause": "કોઈ દેખાતા રોગના લક્ષણો મળ્યા નથી.",
+      "symptoms": "પાંદડાં સ્વસ્થ દેખાય છે અને રોગના ખાસ ડાઘ નથી.",
+      "treatment": "યોગ્ય કાપકૂપ, સિંચાઈ, પોષણ અને નિયમિત દેખરેખ રાખો."
+    },
+    "hi": {
+      "name": "स्वस्थ अंगूर का पौधा",
+      "cause": "कोई स्पष्ट रोग दिखाई नहीं दिया।",
+      "symptoms": "पत्तियाँ स्वस्थ दिखाई देती हैं और उन पर विशेष रोग धब्बे नहीं हैं।",
+      "treatment": "उचित छँटाई, सिंचाई, पोषण और नियमित निगरानी बनाए रखें।"
+    }
+  },
+  "Grape - Leaf blight (Isariopsis Leaf Spot)": {
+    "en": {
+      "name": "Grape Leaf Blight",
+      "cause": "Fungal disease associated with Pseudocercospora vitis.",
+      "symptoms": "Angular brown or dark spots on leaves, sometimes followed by leaf drying.",
+      "treatment": "Remove infected fallen leaves, improve airflow and avoid overhead watering where possible."
+    },
+    "gu": {
+      "name": "દ્રાક્ષનો લીફ બ્લાઇટ રોગ",
+      "cause": "Pseudocercospora vitis નામની ફૂગ સાથે સંકળાયેલો રોગ.",
+      "symptoms": "પાંદડાં પર ખૂણાવાળા ભૂરા અથવા કાળા ડાઘ અને ક્યારેક પાંદડાં સુકાઈ જાય છે.",
+      "treatment": "ચેપગ્રસ્ત ખરેલાં પાંદડાં દૂર કરો, હવાની અવરજવર સુધારો અને ઉપરથી પાણી છાંટવાનું ટાળો."
+    },
+    "hi": {
+      "name": "अंगूर का लीफ ब्लाइट रोग",
+      "cause": "Pseudocercospora vitis नामक फंगस से जुड़ा रोग।",
+      "symptoms": "पत्तियों पर कोणीय भूरे या काले धब्बे दिखाई देते हैं और कभी-कभी पत्तियाँ सूख जाती हैं।",
+      "treatment": "संक्रमित गिरी हुई पत्तियाँ हटा दें, हवा का आवागमन बढ़ाएँ और ऊपर से पानी देने से बचें।"
+    }
+  },
+  "Potato - Early blight": {
+    "en": {
+      "name": "Potato Early Blight",
+      "cause": "Fungal disease commonly caused by Alternaria solani.",
+      "symptoms": "Dark brown leaf spots with concentric rings, often like a target.",
+      "treatment": "Remove infected plant debris, rotate crops and avoid wetting foliage. Use resistant varieties where available."
+    },
+    "gu": {
+      "name": "બટાકાનો અર્લી બ્લાઇટ રોગ",
+      "cause": "Alternaria solani નામની ફૂગથી થતો રોગ.",
+      "symptoms": "પાંદડાં પર ગોળાકાર વલયોવાળા ઘેરા ભૂરા ડાઘ જોવા મળે છે.",
+      "treatment": "ચેપગ્રસ્ત અવશેષો દૂર કરો, પાક ફેરબદલી કરો અને પાંદડાં ભીનાં ન થાય તેનું ધ્યાન રાખો."
+    },
+    "hi": {
+      "name": "आलू का अर्ली ब्लाइट रोग",
+      "cause": "Alternaria solani नामक फंगस से होने वाला रोग।",
+      "symptoms": "पत्तियों पर गोल छल्लों वाले गहरे भूरे धब्बे दिखाई देते हैं।",
+      "treatment": "संक्रमित अवशेष हटा दें, फसल चक्र अपनाएँ और पत्तियों को अनावश्यक रूप से गीला होने से बचाएँ।"
+    }
+  },
+  "Potato - healthy": {
+    "en": {
+      "name": "Healthy Potato",
+      "cause": "No visible disease detected.",
+      "symptoms": "Leaves appear green and free from typical disease lesions.",
+      "treatment": "Maintain proper irrigation, earthing up, balanced nutrition and crop monitoring."
+    },
+    "gu": {
+      "name": "તંદુરસ્ત બટાકાનો છોડ",
+      "cause": "કોઈ દેખાતા રોગના લક્ષણો મળ્યા નથી.",
+      "symptoms": "પાંદડાં લીલાં અને સ્વસ્થ દેખાય છે.",
+      "treatment": "યોગ્ય સિંચાઈ, માટી ચઢાવવી, સંતુલિત પોષણ અને નિયમિત દેખરેખ રાખો."
+    },
+    "hi": {
+      "name": "स्वस्थ आलू का पौधा",
+      "cause": "कोई स्पष्ट रोग दिखाई नहीं दिया।",
+      "symptoms": "पत्तियाँ हरी और स्वस्थ दिखाई देती हैं।",
+      "treatment": "उचित सिंचाई, मिट्टी चढ़ाना, संतुलित पोषण और नियमित निगरानी बनाए रखें।"
+    }
+  },
+  "Potato - Late blight": {
+    "en": {
+      "name": "Potato Late Blight",
+      "cause": "Disease caused by the oomycete Phytophthora infestans.",
+      "symptoms": "Water-soaked dark lesions on leaves, sometimes with pale growth underneath in humid weather.",
+      "treatment": "Remove infected plants and debris promptly. Avoid overhead irrigation and seek immediate local crop protection advice."
+    },
+    "gu": {
+      "name": "બટાકાનો લેટ બ્લાઇટ રોગ",
+      "cause": "Phytophthora infestans નામના સૂક્ષ્મ જીવથી થતો રોગ.",
+      "symptoms": "પાંદડાં પર પાણી જેવા ભીના ઘેરા ડાઘ દેખાય છે. ભેજવાળા વાતાવરણમાં નીચે સફેદ વૃદ્ધિ દેખાઈ શકે છે.",
+      "treatment": "ચેપગ્રસ્ત છોડ અને અવશેષો ઝડપથી દૂર કરો. ઉપરથી પાણી આપવાનું ટાળો અને કૃષિ નિષ્ણાતની સલાહ લો."
+    },
+    "hi": {
+      "name": "आलू का लेट ब्लाइट रोग",
+      "cause": "Phytophthora infestans नामक सूक्ष्म जीव से होने वाला रोग।",
+      "symptoms": "पत्तियों पर पानी जैसे गीले गहरे धब्बे दिखाई देते हैं। नमी में नीचे सफेद वृद्धि दिख सकती है।",
+      "treatment": "संक्रमित पौधों और अवशेषों को तुरंत हटाएँ। ऊपर से सिंचाई न करें और कृषि विशेषज्ञ से सलाह लें।"
+    }
+  },
+  "Tomato - Bacterial spot": {
+    "en": {
+      "name": "Tomato Bacterial Spot",
+      "cause": "Bacterial disease caused by Xanthomonas species.",
+      "symptoms": "Small dark, sometimes water-soaked spots on leaves, stems and fruits.",
+      "treatment": "Use clean seeds and healthy transplants. Avoid handling wet plants, remove infected debris and rotate crops."
+    },
+    "gu": {
+      "name": "ટામેટાનો બેક્ટેરિયલ સ્પોટ રોગ",
+      "cause": "Xanthomonas જાતિના બેક્ટેરિયાથી થતો રોગ.",
+      "symptoms": "પાંદડાં, ડાળીઓ અને ફળો પર નાના ઘેરા અને ક્યારેક ભીના ડાઘ દેખાય છે.",
+      "treatment": "સ્વચ્છ બીજ અને તંદુરસ્ત રોપાઓ વાપરો. ભીના છોડને સ્પર્શવાનું ટાળો અને ચેપગ્રસ્ત અવશેષો દૂર કરો."
+    },
+    "hi": {
+      "name": "टमाटर का बैक्टीरियल स्पॉट रोग",
+      "cause": "Xanthomonas प्रजाति के बैक्टीरिया से होने वाला रोग।",
+      "symptoms": "पत्तियों, तनों और फलों पर छोटे गहरे तथा कभी-कभी गीले धब्बे दिखाई देते हैं।",
+      "treatment": "स्वच्छ बीज और स्वस्थ पौधों का उपयोग करें। गीले पौधों को छूने से बचें और संक्रमित अवशेष हटा दें।"
+    }
+  },
+  "Tomato - Early blight": {
+    "en": {
+      "name": "Tomato Early Blight",
+      "cause": "Fungal disease commonly caused by Alternaria solani.",
+      "symptoms": "Brown leaf spots with concentric rings, often surrounded by yellowing.",
+      "treatment": "Remove infected lower leaves, mulch soil, rotate crops and avoid overhead watering."
+    },
+    "gu": {
+      "name": "ટામેટાનો અર્લી બ્લાઇટ રોગ",
+      "cause": "Alternaria solani નામની ફૂગથી થતો રોગ.",
+      "symptoms": "પાંદડાં પર ગોળ વલયોવાળા ભૂરા ડાઘ અને તેની આસપાસ પીળાશ જોવા મળે છે.",
+      "treatment": "ચેપગ્રસ્ત નીચેનાં પાંદડાં દૂર કરો, જમીન પર મલ્ચ કરો, પાક ફેરબદલી કરો અને ઉપરથી પાણી આપવાનું ટાળો."
+    },
+    "hi": {
+      "name": "टमाटर का अर्ली ब्लाइट रोग",
+      "cause": "Alternaria solani नामक फंगस से होने वाला रोग।",
+      "symptoms": "पत्तियों पर गोल छल्लों वाले भूरे धब्बे और उनके आसपास पीलापन दिखाई देता है।",
+      "treatment": "संक्रमित निचली पत्तियाँ हटाएँ, मिट्टी पर मल्च डालें, फसल चक्र अपनाएँ और ऊपर से सिंचाई न करें।"
+    }
+  },
+  "Tomato - healthy": {
+    "en": {
+      "name": "Healthy Tomato",
+      "cause": "No visible disease detected.",
+      "symptoms": "Leaves appear green and free from typical disease spots.",
+      "treatment": "Continue proper watering, balanced nutrition, support and regular monitoring."
+    },
+    "gu": {
+      "name": "તંદુરસ્ત ટામેટાનો છોડ",
+      "cause": "કોઈ દેખાતા રોગના લક્ષણો મળ્યા નથી.",
+      "symptoms": "પાંદડાં લીલાં અને રોગના ખાસ ડાઘ વગર સ્વસ્થ દેખાય છે.",
+      "treatment": "યોગ્ય પાણી, સંતુલિત પોષણ, છોડને આધાર અને નિયમિત દેખરેખ રાખો."
+    },
+    "hi": {
+      "name": "स्वस्थ टमाटर का पौधा",
+      "cause": "कोई स्पष्ट रोग दिखाई नहीं दिया।",
+      "symptoms": "पत्तियाँ हरी और रोग के विशेष धब्बों से मुक्त दिखाई देती हैं।",
+      "treatment": "उचित सिंचाई, संतुलित पोषण, पौधे को सहारा और नियमित निगरानी बनाए रखें।"
+    }
+  },
+  "Tomato - Late blight": {
+    "en": {
+      "name": "Tomato Late Blight",
+      "cause": "Disease caused by the oomycete Phytophthora infestans.",
+      "symptoms": "Large water-soaked brown lesions on leaves and stems, sometimes with pale growth in humid conditions.",
+      "treatment": "Remove infected plants promptly, avoid overhead watering and seek local agricultural advice."
+    },
+    "gu": {
+      "name": "ટામેટાનો લેટ બ્લાઇટ રોગ",
+      "cause": "Phytophthora infestans નામના સૂક્ષ્મ જીવથી થતો રોગ.",
+      "symptoms": "પાંદડાં અને ડાળીઓ પર મોટા ભીના ભૂરા ડાઘ દેખાય છે.",
+      "treatment": "ચેપગ્રસ્ત છોડ ઝડપથી દૂર કરો, ઉપરથી પાણી આપવાનું ટાળો અને કૃષિ નિષ્ણાતની સલાહ લો."
+    },
+    "hi": {
+      "name": "टमाटर का लेट ब्लाइट रोग",
+      "cause": "Phytophthora infestans नामक सूक्ष्म जीव से होने वाला रोग।",
+      "symptoms": "पत्तियों और तनों पर बड़े गीले भूरे धब्बे दिखाई देते हैं।",
+      "treatment": "संक्रमित पौधों को तुरंत हटाएँ, ऊपर से सिंचाई न करें और कृषि विशेषज्ञ से सलाह लें।"
+    }
+  },
+  "Tomato - Leaf Mold": {
+    "en": {
+      "name": "Tomato Leaf Mold",
+      "cause": "Fungal disease caused by Passalora fulva.",
+      "symptoms": "Pale yellow patches on upper leaf surfaces and olive-green mold underneath.",
+      "treatment": "Improve ventilation, reduce humidity, avoid wetting leaves and remove infected foliage."
+    },
+    "gu": {
+      "name": "ટામેટાનો લીફ મોલ્ડ રોગ",
+      "cause": "Passalora fulva નામની ફૂગથી થતો રોગ.",
+      "symptoms": "પાંદડાંની ઉપરની બાજુ પીળા ડાઘ અને નીચે ઓલિવ લીલા રંગની ફૂગ દેખાય છે.",
+      "treatment": "હવાની અવરજવર સુધારો, ભેજ ઘટાડો, પાંદડાં ભીનાં ન કરો અને ચેપગ્રસ્ત પાંદડાં દૂર કરો."
+    },
+    "hi": {
+      "name": "टमाटर का लीफ मोल्ड रोग",
+      "cause": "Passalora fulva नामक फंगस से होने वाला रोग।",
+      "symptoms": "पत्तियों की ऊपरी सतह पर पीले धब्बे और नीचे जैतूनी हरे रंग की फफूँद दिखाई देती है।",
+      "treatment": "हवा का आवागमन बढ़ाएँ, नमी कम करें, पत्तियों को गीला न करें और संक्रमित पत्तियाँ हटा दें।"
+    }
+  },
+  "Tomato - Septoria leaf spot": {
+    "en": {
+      "name": "Tomato Septoria Leaf Spot",
+      "cause": "Fungal disease caused by Septoria lycopersici.",
+      "symptoms": "Many small circular spots with gray centers and dark margins on leaves.",
+      "treatment": "Remove infected lower leaves, rotate crops, mulch soil and avoid overhead irrigation."
+    },
+    "gu": {
+      "name": "ટામેટાનો સેપ્ટોરિયા લીફ સ્પોટ રોગ",
+      "cause": "Septoria lycopersici નામની ફૂગથી થતો રોગ.",
+      "symptoms": "પાંદડાં પર રાખોડી મધ્યભાગ અને ઘેરી કિનારીવાળા નાના ગોળ ડાઘ જોવા મળે છે.",
+      "treatment": "ચેપગ્રસ્ત નીચેનાં પાંદડાં દૂર કરો, પાક ફેરબદલી કરો, મલ્ચ કરો અને ઉપરથી પાણી આપવાનું ટાળો."
+    },
+    "hi": {
+      "name": "टमाटर का सेप्टोरिया लीफ स्पॉट रोग",
+      "cause": "Septoria lycopersici नामक फंगस से होने वाला रोग।",
+      "symptoms": "पत्तियों पर धूसर केंद्र और गहरे किनारों वाले छोटे गोल धब्बे दिखाई देते हैं।",
+      "treatment": "संक्रमित निचली पत्तियाँ हटाएँ, फसल चक्र अपनाएँ, मल्च डालें और ऊपर से सिंचाई न करें।"
+    }
+  },
+  "Tomato - Spider mites Two-spotted spider mite": {
+    "en": {
+      "name": "Tomato Two-Spotted Spider Mites",
+      "cause": "Infestation by the two-spotted spider mite, Tetranychus urticae.",
+      "symptoms": "Fine pale speckling on leaves, yellowing, webbing and leaf drying.",
+      "treatment": "Inspect leaf undersides, remove heavily infested leaves and use appropriate mite-control methods recommended by local experts."
+    },
+    "gu": {
+      "name": "ટામેટામાં સ્પાઈડર માઈટનો ઉપદ્રવ",
+      "cause": "Tetranychus urticae નામની જીવાતથી થતો ઉપદ્રવ.",
+      "symptoms": "પાંદડાં પર નાના ફિક્કા ડાઘ, પીળાશ, જાળાં અને પાંદડાં સુકાવાં.",
+      "treatment": "પાંદડાંની નીચેની બાજુ તપાસો. વધુ અસરગ્રસ્ત પાંદડાં દૂર કરો અને નિષ્ણાતની સલાહ મુજબ જીવાત નિયંત્રણ કરો."
+    },
+    "hi": {
+      "name": "टमाटर में दो-धब्बेदार स्पाइडर माइट का प्रकोप",
+      "cause": "Tetranychus urticae नामक कीट के कारण होने वाला प्रकोप।",
+      "symptoms": "पत्तियों पर छोटे हल्के धब्बे, पीलापन, जाले और पत्तियों का सूखना।",
+      "treatment": "पत्तियों के निचले हिस्से की जाँच करें। अधिक प्रभावित पत्तियाँ हटाएँ और विशेषज्ञ की सलाह से कीट नियंत्रण करें।"
+    }
+  },
+  "Tomato - Target Spot": {
+    "en": {
+      "name": "Tomato Target Spot",
+      "cause": "Fungal disease caused by Corynespora cassiicola.",
+      "symptoms": "Brown circular leaf spots with concentric rings and possible leaf yellowing.",
+      "treatment": "Remove infected debris, improve airflow, avoid prolonged leaf wetness and rotate crops."
+    },
+    "gu": {
+      "name": "ટામેટાનો ટાર્ગેટ સ્પોટ રોગ",
+      "cause": "Corynespora cassiicola નામની ફૂગથી થતો રોગ.",
+      "symptoms": "પાંદડાં પર ગોળ વલયોવાળા ભૂરા ડાઘ અને ક્યારેક પીળાશ જોવા મળે છે.",
+      "treatment": "ચેપગ્રસ્ત અવશેષો દૂર કરો, હવાની અવરજવર સુધારો, પાંદડાં લાંબા સમય સુધી ભીનાં ન રહે તેનું ધ્યાન રાખો અને પાક ફેરબદલી કરો."
+    },
+    "hi": {
+      "name": "टमाटर का टारगेट स्पॉट रोग",
+      "cause": "Corynespora cassiicola नामक फंगस से होने वाला रोग।",
+      "symptoms": "पत्तियों पर गोल छल्लों वाले भूरे धब्बे और कभी-कभी पीलापन दिखाई देता है।",
+      "treatment": "संक्रमित अवशेष हटाएँ, हवा का आवागमन बढ़ाएँ, पत्तियों को लंबे समय तक गीला न रहने दें और फसल चक्र अपनाएँ।"
+    }
+  },
+  "Tomato - Tomato mosaic virus": {
+    "en": {
+      "name": "Tomato Mosaic Virus",
+      "cause": "Viral disease caused by Tomato mosaic virus.",
+      "symptoms": "Mosaic-like light and dark green patterns, leaf distortion and stunted growth.",
+      "treatment": "Remove infected plants, disinfect tools, wash hands and use virus-free seeds and healthy transplants."
+    },
+    "gu": {
+      "name": "ટામેટાનો મોઝેક વાયરસ રોગ",
+      "cause": "Tomato mosaic virus નામના વાયરસથી થતો રોગ.",
+      "symptoms": "પાંદડાં પર આછા અને ઘેરા લીલા રંગની મોઝેક જેવી પેટર્ન, પાંદડાં વાંકાં થવાં અને છોડની વૃદ્ધિ અટકવી.",
+      "treatment": "ચેપગ્રસ્ત છોડ દૂર કરો, સાધનો સાફ કરો, હાથ ધોવો અને વાયરસમુક્ત બીજ વાપરો."
+    },
+    "hi": {
+      "name": "टमाटर का मोज़ेक वायरस रोग",
+      "cause": "Tomato mosaic virus नामक वायरस से होने वाला रोग।",
+      "symptoms": "पत्तियों पर हल्के और गहरे हरे रंग के मोज़ेक जैसे पैटर्न, पत्तियों का मुड़ना और पौधे की वृद्धि रुकना।",
+      "treatment": "संक्रमित पौधे हटा दें, औजारों को साफ करें, हाथ धोएँ और वायरस-मुक्त बीजों का उपयोग करें।"
+    }
+  },
+  "Tomato - Tomato Yellow Leaf Curl Virus": {
+    "en": {
+      "name": "Tomato Yellow Leaf Curl Virus",
+      "cause": "Viral disease caused by tomato yellow leaf curl viruses, commonly spread by whiteflies.",
+      "symptoms": "Upward curling and yellowing of leaves, stunted growth and reduced fruit production.",
+      "treatment": "Remove infected plants, control whiteflies using integrated pest management and use resistant varieties where available."
+    },
+    "gu": {
+      "name": "ટામેટાનો યલો લીફ કર્લ વાયરસ રોગ",
+      "cause": "ટામેટાના યલો લીફ કર્લ વાયરસથી થતો રોગ, જે સામાન્ય રીતે સફેદ માખી દ્વારા ફેલાય છે.",
+      "symptoms": "પાંદડાં ઉપરની તરફ વળવાં, પીળાં પડવાં, છોડની વૃદ્ધિ અટકવી અને ફળ ઓછાં આવવાં.",
+      "treatment": "ચેપગ્રસ્ત છોડ દૂર કરો, સફેદ માખીનું સંકલિત નિયંત્રણ કરો અને ઉપલબ્ધ હોય તો રોગપ્રતિકારક જાતો વાવો."
+    },
+    "hi": {
+      "name": "टमाटर का येलो लीफ कर्ल वायरस रोग",
+      "cause": "टमाटर येलो लीफ कर्ल वायरस से होने वाला रोग, जो आमतौर पर सफेद मक्खी से फैलता है।",
+      "symptoms": "पत्तियों का ऊपर की ओर मुड़ना, पीला होना, पौधे की वृद्धि रुकना और फल कम लगना।",
+      "treatment": "संक्रमित पौधे हटा दें, सफेद मक्खी का एकीकृत नियंत्रण करें और उपलब्ध होने पर रोग प्रतिरोधी किस्में उगाएँ।"
+    }
+  }
+}

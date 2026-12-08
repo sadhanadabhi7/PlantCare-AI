@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="{{ language }}" translate="no">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PlantCare AI | Prediction Result</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            background: #f6f9f5;
+            color: #20352a;
+        }
+
+        nav {
+            height: 76px;
+            padding: 0 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            border-bottom: 1px solid #e8eee8;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 750;
+            color: #176b43;
+        }
+
+        select {
+            padding: 10px 14px;
+            border: 1px solid #dce8dd;
+            border-radius: 9px;
+            background: white;
+            color: #244b35;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            color: #1c6039;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #829087;
+            font-size: 14px;
+        }
+
+        .result-card {
+            background: white;
+            padding: 32px;
+            border-radius: 20px;
+            border: 1px solid #e8eee8;
+            box-shadow: 0 12px 40px #234d3210;
+        }
+
+        .result-top {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .result-image {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .label {
+            font-size: 13px;
+            color: #829087;
+            margin-bottom: 10px;
+        }
+
+        .disease {
+            color: #21834c;
+            font-size: 25px;
+            margin-bottom: 22px;
+            overflow-wrap: anywhere;
+        }
+
+        .confidence-row {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 650;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .progress {
+            height: 11px;
+            background: #e8efe9;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #269457;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .info-box {
+            padding: 22px;
+            background: #f7faf7;
+            border: 1px solid #e9f0e9;
+            border-radius: 14px;
+        }
+
+        .info-box h3 {
+            color: #24623c;
+            font-size: 17px;
+            margin-bottom: 13px;
+        }
+
+        .info-box p {
+            color: #718176;
+            font-size: 14px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .back-btn {
+            display: block;
+            width: fit-content;
+            margin: 30px auto 0;
+            padding: 14px 30px;
+            background: #21834c;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 650;
+            transition: 0.2s;
+        }
+
+        .back-btn:hover {
+            background: #176b3d;
+        }
+
+        footer {
+            background: #173e2a;
+            color: #d1e2d5;
+            text-align: center;
+            padding: 25px;
+            font-size: 13px;
+            margin-top: 60px;
+        }
+
+        @media(max-width: 700px) {
+            .result-top {
+                grid-template-columns: 1fr;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .result-card {
+                padding: 22px;
+            }
+
+            .heading h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">🌿 PlantCare AI</div>
+
+        <select id="language">
+            <option value="en" {% if language == 'en' %}selected{% endif %}>English</option>
+            <option value="gu" {% if language == 'gu' %}selected{% endif %}>ગુજરાતી</option>
+            <option value="hi" {% if language == 'hi' %}selected{% endif %}>हिन्दी</option>
+        </select>
+    </nav>
+
+    <div class="container">
+
+        <div class="heading">
+            <h1>
+                {% if language == 'gu' %}
+                    છોડની તપાસનું પરિણામ
+                {% elif language == 'hi' %}
+                    पौधे की जांच का परिणाम
+                {% else %}
+                    Plant Analysis Result
+                {% endif %}
+            </h1>
+
+            <p>
+                {% if language == 'gu' %}
+                    તમારા છોડની AI દ્વારા તપાસ પૂર્ણ થઈ છે.
+                {% elif language == 'hi' %}
+                    आपके पौधे की AI जांच पूरी हो गई है।
+                {% else %}
+                    Your plant image has been successfully analyzed by AI.
+                {% endif %}
+            </p>
+        </div>
+
+        <div class="result-card">
+
+            <div class="result-top">
+
+                <img
+                    src="/{{ image_path }}"
+                    class="result-image"
+                    alt="Uploaded leaf"
+                >
+
+                <div>
+
+                    <div class="label">
+                        {% if language == 'gu' %}
+                            ઓળખાયેલ રોગ
+                        {% elif language == 'hi' %}
+                            पहचानी गई बीमारी
+                        {% else %}
+                            DETECTED CONDITION
+                        {% endif %}
+                    </div>
+
+                    <h2 class="disease">{{ prediction }}</h2>
+
+                    <div class="confidence-row">
+                        <span>
+                            {% if language == 'gu' %}
+                                AI વિશ્વાસ સ્તર
+                            {% elif language == 'hi' %}
+                                AI विश्वास स्तर
+                            {% else %}
+                                AI Confidence
+                            {% endif %}
+                        </span>
+
+                        <span>{{ confidence }}%</span>
+                    </div>
+
+                    <div class="progress">
+                        <div class="progress-fill"
+                             style="width: {{ confidence }}%;">
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="info-grid">
+
+                <div class="info-box">
+                    <h3>🔬
+                        {% if language == 'gu' %}રોગનું કારણ
+                        {% elif language == 'hi' %}बीमारी का कारण
+                        {% else %}Cause{% endif %}
+                    </h3>
+
+                    <p>{{ info.cause }}</p>
+                </div>
+
+                <div class="info-box">
+                    <h3>🍃
+                        {% if language == 'gu' %}લક્ષણો
+                        {% elif language == 'hi' %}लक्षण
+                        {% else %}Symptoms{% endif %}
+                    </h3>
+
+                    <p>{{ info.symptoms }}</p>
+                </div>
+
+                <div class="info-box">
+                    <h3>💚
+                        {% if language == 'gu' %}ઉપચાર
+                        {% elif language == 'hi' %}उपचार
+                        {% else %}Treatment{% endif %}
+                    </h3>
+
+                    <p>{{ info.treatment }}</p>
+                </div>
+
+            </div>
+
+            <a href="/?language={{ language }}" class="back-btn">
+                {% if language == 'gu' %}
+                    ← હોમ પેજ પર પાછા જાઓ
+                {% elif language == 'hi' %}
+                    ← होम पेज पर वापस जाएं
+                {% else %}
+                    ← Back to Home
+                {% endif %}
+            </a>
+
+        </div>
+
+    </div>
+
+    <footer>
+        <strong>🌿 PlantCare AI</strong>
+        <p style="margin-top:8px;">AI-Based Plant Disease Detection System</p>
+        <p style="margin-top:6px;">© 2026 PlantCare AI. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById("language").addEventListener("change", function () {
+            window.location.href = "/result?language=" + this.value;
+        });
+    </script>
+
+</body>
+</html>

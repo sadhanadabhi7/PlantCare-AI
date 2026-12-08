@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlantCare AI | Prediction History</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            background: #f6f9f5;
+            color: #20352a;
+        }
+
+        nav {
+            background: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e8eee8;
+        }
+
+        .logo {
+            color: #176b43;
+            font-size: 23px;
+            font-weight: 750;
+        }
+
+        nav a {
+            color: #21804b;
+            text-decoration: none;
+            font-weight: 600;
+            margin-left: 18px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            color: #173d2b;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #829087;
+            margin-bottom: 30px;
+        }
+
+        .history-card {
+            background: white;
+            border: 1px solid #e8eee8;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            box-shadow: 0 8px 25px #234d3208;
+        }
+
+        .history-card img {
+            width: 125px;
+            height: 125px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .details h3 {
+            color: #176b43;
+            margin-bottom: 12px;
+        }
+
+        .details p {
+            color: #718276;
+            margin: 7px 0;
+            font-size: 14px;
+        }
+
+        .empty {
+            background: white;
+            border-radius: 16px;
+            padding: 50px 20px;
+            text-align: center;
+            color: #829087;
+        }
+
+        .empty span {
+            font-size: 45px;
+        }
+
+        @media (max-width: 600px) {
+            .history-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .history-card img {
+                width: 100%;
+                height: 200px;
+            }
+
+            nav {
+                padding: 18px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">🌿 PlantCare AI</div>
+        <div>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Prediction History</h1>
+        <p class="subtitle">View your previous plant disease predictions.</p>
+
+        {% if records %}
+            {% for record in records %}
+                <div class="history-card">
+                    <img src="{{ url_for('static', filename=record.image_path.replace('static/', '')) }}"
+                         alt="Plant leaf">
+
+                    <div class="details">
+                        <h3>{{ record.disease }}</h3>
+                        <p><strong>Confidence:</strong> {{ record.confidence }}%</p>
+                        <p><strong>Date:</strong> {{ record.date.strftime('%d-%m-%Y %I:%M %p') }}</p>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty">
+                <span>🌱</span>
+                <h3>No Prediction History Yet</h3>
+                <p>Your previous predictions will appear here.</p>
+            </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>

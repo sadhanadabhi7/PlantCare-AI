@@ -1,0 +1,6 @@
+{
+    "test_loss": 0.10250494629144669,
+    "test_accuracy": 0.9668076038360596,
+    "total_test_images": 4730,
+    "total_classes": 25
+}

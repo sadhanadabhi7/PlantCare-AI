@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="{{ language|default('en') }}" translate="no">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlantCare AI | Smart Plant Disease Detection</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            background: #f6f9f5;
+            color: #20352a;
+        }
+
+        /* NAVBAR */
+        nav {
+            width: 100%;
+            min-height: 76px;
+            padding: 0 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            background: #ffffff;
+            border-bottom: 1px solid #e8eee8;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 23px;
+            font-weight: 750;
+            color: #176b43;
+            line-height: 1;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .logo-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 14px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .nav-tag {
+            color: #63816e;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+            margin-right: auto;
+        }
+
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 9px 15px;
+            border: 1px solid #21804b;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #21804b;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+
+        .nav-link:hover {
+            background: #21804b;
+            color: #ffffff;
+        }
+
+        .nav-user {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #244b35;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1;
+            white-space: nowrap;
+        }
+
+        nav select {
+            padding: 9px 12px;
+            border: 1px solid #dce8dd;
+            border-radius: 8px;
+            background: white;
+            color: #244b35;
+            font-size: 14px;
+            outline: none;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        /* HERO */
+        .hero {
+            max-width: 1120px;
+            margin: 65px auto 45px;
+            padding: 0 25px;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 45px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 9px 16px;
+            background: #e5f3e8;
+            color: #21804b;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            line-height: 1.17;
+            color: #173d2b;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            color: #24965b;
+        }
+
+        .hero p {
+            color: #718276;
+            font-size: 16px;
+            line-height: 1.8;
+            max-width: 510px;
+        }
+
+        .hero-visual {
+            min-height: 290px;
+            border-radius: 28px;
+            background: linear-gradient(145deg, #dff2e3, #b9dfc2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .plant-symbol {
+            font-size: 135px;
+            filter: drop-shadow(0 15px 10px #5c9d6b44);
+        }
+
+        .visual-label {
+            position: absolute;
+            bottom: 22px;
+            background: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 650;
+            color: #34724b;
+            box-shadow: 0 5px 20px #285b3515;
+        }
+
+        /* MAIN CARD */
+        .main-container {
+            max-width: 900px;
+            margin: 0 auto 70px;
+            padding: 0 20px;
+        }
+
+        .upload-card {
+            background: white;
+            border: 1px solid #e8eee8;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 12px 40px #234d3210;
+        }
+
+        .section-heading {
+            font-size: 24px;
+            color: #1c422d;
+            margin-bottom: 9px;
+        }
+
+        .section-description {
+            color: #829087;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .upload-area {
+            border: 2px dashed #b7d7bf;
+            background: #f8fcf8;
+            border-radius: 16px;
+            min-height: 210px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.25s;
+            padding: 25px;
+        }
+
+        .upload-area:hover {
+            border-color: #29985a;
+            background: #f0faf2;
+        }
+
+        .upload-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
+            background: #e4f4e8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .upload-area h3 {
+            color: #28583a;
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .upload-area p {
+            color: #8a988e;
+            font-size: 13px;
+        }
+
+        #file-name {
+            margin-top: 12px;
+            color: #21804b;
+            font-weight: 600;
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        #preview {
+            display: none;
+            max-width: 190px;
+            max-height: 160px;
+            margin-top: 15px;
+            border-radius: 12px;
+            object-fit: contain;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .detect-btn {
+            width: 100%;
+            padding: 16px;
+            margin-top: 22px;
+            background: #21834c;
+            color: white;
+            border: none;
+            border-radius: 11px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .detect-btn:hover {
+            background: #176b3d;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px #21834c30;
+        }
+
+        /* RESULT */
+        .result-card {
+            margin-top: 30px;
+            background: white;
+            border: 1px solid #e8eee8;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 12px 40px #234d3210;
+        }
+
+        .result-title {
+            font-size: 23px;
+            color: #1c422d;
+            margin-bottom: 22px;
+        }
+
+        .result-top {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 25px;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .result-image {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            border-radius: 14px;
+            background: #eef4ef;
+        }
+
+        .result-label {
+            font-size: 13px;
+            color: #829087;
+            margin-bottom: 8px;
+        }
+
+        .disease-name {
+            font-size: 23px;
+            color: #1c663b;
+            font-weight: 750;
+            margin-bottom: 20px;
+            overflow-wrap: anywhere;
+        }
+
+        .confidence-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 650;
+            margin-bottom: 9px;
+        }
+
+        .progress {
+            width: 100%;
+            height: 10px;
+            background: #e8efe9;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #269457;
+            border-radius: 20px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .info-box {
+            padding: 20px;
+            background: #f7faf7;
+            border: 1px solid #e9f0e9;
+            border-radius: 13px;
+        }
+
+        .info-box h3 {
+            font-size: 16px;
+            color: #24623c;
+            margin-bottom: 12px;
+        }
+
+        .info-box p {
+            font-size: 13px;
+            line-height: 1.8;
+            color: #718176;
+            overflow-wrap: anywhere;
+        }
+
+        /* ERROR */
+        .error {
+            margin-top: 20px;
+            padding: 14px;
+            background: #fff0ef;
+            color: #bd3939;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #173e2a;
+            color: #d1e2d5;
+            text-align: center;
+            padding: 25px 15px;
+            font-size: 13px;
+        }
+
+        footer strong {
+            color: white;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width: 1050px) {
+            nav {
+                padding: 12px 4%;
+                gap: 18px;
+            }
+
+            .nav-right {
+                gap: 10px;
+            }
+
+            .nav-tag {
+                font-size: 11px;
+            }
+
+            .nav-link {
+                padding: 8px 11px;
+            }
+        }
+
+        @media(max-width: 850px) {
+            nav {
+                flex-wrap: wrap;
+                justify-content: space-between;
+                padding: 14px 5%;
+                gap: 15px;
+            }
+
+            .nav-right {
+                flex-wrap: wrap;
+                justify-content: flex-end;
+            }
+
+            .nav-tag {
+                display: none;
+            }
+        }
+
+        @media(max-width: 750px) {
+            .hero {
+                grid-template-columns: 1fr;
+                margin-top: 40px;
+                gap: 25px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero-visual {
+                min-height: 210px;
+            }
+
+            .plant-symbol {
+                font-size: 100px;
+            }
+
+            .upload-card {
+                padding: 23px;
+            }
+
+            .result-top {
+                grid-template-columns: 1fr;
+            }
+
+            .result-image {
+                height: 230px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 500px) {
+            nav {
+                justify-content: center;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .nav-right {
+                flex-basis: 100%;
+                justify-content: center;
+                gap: 9px;
+            }
+
+            .nav-link {
+                padding: 8px 11px;
+                font-size: 13px;
+            }
+
+            .nav-user {
+                font-size: 13px;
+            }
+
+            nav select {
+                padding: 8px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo">
+            <span class="logo-icon">🌿</span>
+            <span>PlantCare AI</span>
+        </div>
+
+        <div class="nav-right">
+            <span class="nav-tag">SMART PLANT HEALTH ASSISTANT</span>
+
+            {% if session.get('user_id') %}
+            <a class="nav-link" href="{{ url_for('history') }}">History</a>
+
+            <span class="nav-link nav-user">
+                👤 {{ session.get('user_name') }}
+            </span>
+
+            <a class="nav-link" href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+            <a class="nav-link" href="{{ url_for('login') }}">Login</a>
+            <a class="nav-link" href="{{ url_for('register') }}">Register</a>
+            {% endif %}
+            <select id="language">
+                <option value="en" {% if language=='en' %}selected{% endif %}>English</option>
+                <option value="gu" {% if language=='gu' %}selected{% endif %}>ગુજરાતી</option>
+                <option value="hi" {% if language=='hi' %}selected{% endif %}>हिन्दी</option>
+            </select>
+        </div>
+    </nav>
+
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div>
+
+        <div class="tag">
+            {% if language == 'gu' %}
+                🌱 AI આધારિત છોડની સંભાળ
+            {% elif language == 'hi' %}
+                🌱 AI आधारित पौधों की देखभाल
+            {% else %}
+                🌱 AI POWERED PLANT CARE
+            {% endif %}
+        </div>
+
+        <h1>
+            {% if language == 'gu' %}
+                તમારા છોડનું રક્ષણ કરો.<br>
+                <span>વધુ સારી વૃદ્ધિ મેળવો.</span>
+            {% elif language == 'hi' %}
+                अपने पौधों की रक्षा करें.<br>
+                <span>बेहतर विकास पाएं.</span>
+            {% else %}
+                Protect Your Plants.<br>
+                <span>Grow Healthier.</span>
+            {% endif %}
+        </h1>
+
+        <p>
+            {% if language == 'gu' %}
+                આર્ટિફિશિયલ ઇન્ટેલિજન્સ દ્વારા છોડના રોગો ઓળખો.
+                ફક્ત પાનનો ફોટો અપલોડ કરો અને તરત જ રોગની માહિતી
+                તથા છોડની સંભાળ માટે ઉપયોગી સૂચનો મેળવો.
+            {% elif language == 'hi' %}
+                आर्टिफिशियल इंटेलिजेंस की मदद से पौधों की बीमारियों
+                की पहचान करें। बस पत्ते की तस्वीर अपलोड करें और
+                तुरंत बीमारी की जानकारी तथा पौधों की देखभाल के सुझाव पाएं।
+            {% else %}
+                Detect plant diseases with Artificial Intelligence.
+                Simply upload a leaf image and get instant predictions,
+                disease information and helpful care recommendations.
+            {% endif %}
+        </p>
+
+    </div>
+
+    <div class="hero-visual">
+        <div class="plant-symbol">🌿</div>
+
+        <div class="visual-label">
+            {% if language == 'gu' %}
+                સ્વસ્થ છોડ, ઉજ્જવળ ભવિષ્ય
+            {% elif language == 'hi' %}
+                स्वस्थ पौधे, बेहतर भविष्य
+            {% else %}
+                Healthy Plants, Better Future
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+    <!-- UPLOAD SECTION -->
+    <main class="main-container">
+
+        <div class="upload-card">
+
+            <h2 class="section-heading">
+                {% if language == 'gu' %}
+                છોડનો રોગ શોધો
+                {% elif language == 'hi' %}
+                पौधे की बीमारी पहचानें
+                {% else %}
+                Detect Plant Disease
+                {% endif %}
+            </h2>
+
+            <p class="section-description">
+                {% if language == 'gu' %}
+                પાનનો સ્પષ્ટ ફોટો અપલોડ કરો અને AI દ્વારા તપાસો.
+                {% elif language == 'hi' %}
+                पत्ते की साफ तस्वीर अपलोड करें और AI से जांचें।
+                {% else %}
+                Upload a clear leaf image to identify possible diseases using AI.
+                {% endif %}
+            </p>
+
+            <form action="/predict" method="POST" enctype="multipart/form-data">
+
+                <label for="leaf-image" class="upload-area">
+
+                    <div class="upload-icon">📷</div>
+
+                    <h3>
+                        {% if language == 'gu' %}
+                        ફોટો પસંદ કરવા અહીં ક્લિક કરો
+                        {% elif language == 'hi' %}
+                        फोटो चुनने के लिए यहां क्लिक करें
+                        {% else %}
+                        Click to upload your leaf image
+                        {% endif %}
+                    </h3>
+
+                    <p>JPG, JPEG or PNG · Clear leaf images recommended</p>
+
+                    <div id="file-name"></div>
+
+                    <img id="preview" alt="Selected leaf preview">
+
+                </label>
+
+                <input type="hidden" name="language" id="form-language" value="{{ language }}">
+
+                <input type="file" name="file" id="leaf-image" accept="image/*" required>
+
+                <button type="submit" class="detect-btn">
+                    {% if language == 'gu' %}
+                    રોગ શોધો →
+                    {% elif language == 'hi' %}
+                    बीमारी पहचानें →
+                    {% else %}
+                    Detect Disease →
+                    {% endif %}
+                </button>
+
+            </form>
+
+            {% if error %}
+            <div class="error">{{ error }}</div>
+            {% endif %}
+
+        </div>
+
+        <!-- PREDICTION RESULT -->
+        {% if prediction %}
+
+        <div class="result-card">
+
+            <h2 class="result-title">
+                {% if language == 'gu' %}
+                તપાસનું પરિણામ
+                {% elif language == 'hi' %}
+                जांच का परिणाम
+                {% else %}
+                Prediction Result
+                {% endif %}
+            </h2>
+
+            <div class="result-top">
+
+                <img src="/{{ image_path }}" class="result-image" alt="Uploaded leaf">
+
+                <div>
+
+                    <div class="result-label">
+                        {% if language == 'gu' %}
+                        ઓળખાયેલ રોગ
+                        {% elif language == 'hi' %}
+                        पहचानी गई बीमारी
+                        {% else %}
+                        DETECTED CONDITION
+                        {% endif %}
+                    </div>
+
+                    <div class="disease-name">{{ prediction }}</div>
+
+                    <div class="confidence-row">
+                        <span>AI Confidence</span>
+                        <span>{{ confidence }}%</span>
+                    </div>
+
+                    <div class="progress">
+                        <div class="progress-fill" style="width: {{ confidence }}%;"></div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="info-grid">
+
+                <div class="info-box">
+                    <h3>🔬
+                        {% if language == 'gu' %}કારણ
+                        {% elif language == 'hi' %}कारण
+                        {% else %}Cause{% endif %}
+                    </h3>
+                    <p>{{ info.cause }}</p>
+                </div>
+
+                <div class="info-box">
+                    <h3>🍃
+                        {% if language == 'gu' %}લક્ષણો
+                        {% elif language == 'hi' %}लक्षण
+                        {% else %}Symptoms{% endif %}
+                    </h3>
+                    <p>{{ info.symptoms }}</p>
+                </div>
+
+                <div class="info-box">
+                    <h3>💚
+                        {% if language == 'gu' %}ઉપચાર
+                        {% elif language == 'hi' %}उपचार
+                        {% else %}Treatment{% endif %}
+                    </h3>
+                    <p>{{ info.treatment }}</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <strong>🌿 PlantCare AI</strong>
+        <p style="margin-top:8px;">
+            AI-Based Plant Disease Detection System
+        </p>
+        <p style="margin-top:6px;">
+            © 2026 PlantCare AI. All Rights Reserved.
+        </p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        const imageInput = document.getElementById("leaf-image");
+        const fileName = document.getElementById("file-name");
+        const preview = document.getElementById("preview");
+
+        imageInput.addEventListener("change", function () {
+
+            const file = this.files[0];
+
+            if (file) {
+                fileName.textContent = "Selected: " + file.name;
+
+                preview.src = URL.createObjectURL(file);
+                preview.style.display = "block";
+            } else {
+                fileName.textContent = "";
+                preview.style.display = "none";
+            }
+
+        });
+
+        document.getElementById("language").addEventListener("change", function () {
+            window.location.href = "/?language=" + this.value;
+        });
+    </script>
+
+</body>
+
+</html>

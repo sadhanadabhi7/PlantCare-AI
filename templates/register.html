@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlantCare AI | Register</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f6f9f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .register-card {
+            width: 100%;
+            max-width: 430px;
+            background: white;
+            padding: 40px;
+            border: 1px solid #e8eee8;
+            border-radius: 20px;
+            box-shadow: 0 12px 40px #234d3210;
+        }
+
+        .plant {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .logo {
+            text-align: center;
+            color: #176b43;
+            font-size: 27px;
+            font-weight: 750;
+        }
+
+        h2 {
+            text-align: center;
+            color: #173d2b;
+            margin: 15px 0 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #829087;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            color: #244b35;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dce8dd;
+            border-radius: 9px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        input:focus {
+            border-color: #29985a;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 24px;
+            background: #21804b;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: 650;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #176b43;
+        }
+
+        .error {
+            background: #fff0ef;
+            color: #c0392b;
+            padding: 11px;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .bottom-text {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 14px;
+            color: #718276;
+        }
+
+        a {
+            color: #21804b;
+            font-weight: 650;
+            text-decoration: none;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="register-card">
+        <div class="plant">🌱</div>
+        <div class="logo">PlantCare AI</div>
+
+        <h2>Create Account</h2>
+        <p class="subtitle">Join PlantCare AI today</p>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('register') }}">
+            <label>Full Name</label>
+            <input type="text" name="name" placeholder="Enter your full name" required>
+
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="Enter your email" required>
+
+            <label>Password</label>
+            <input type="password" name="password"
+                   placeholder="Create a password" minlength="8" required>
+
+            <button type="submit">Create Account</button>
+        </form>
+
+        <p class="bottom-text">
+            Already have an account?
+            <a href="{{ url_for('login') }}">Login</a>
+        </p>
+
+        <a class="back" href="{{ url_for('home') }}">← Back to Home</a>
+    </div>
+</body>
+</html>

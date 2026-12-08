@@ -1,0 +1,17 @@
+.venv/
+.venv-wsl/
+__pycache__/
+*.py[cod]
+.env
+instance/
+data/*
+dataset/
+.DS_Store
+test_leaf.jpg
+!data/disease_info.json
+
+static/uploads/
+
+model/*
+!model/fine_tuned_best_model.keras
+!model/class_names.json
