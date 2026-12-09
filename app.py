@@ -1,10 +1,12 @@
 
 import os
+import re
 import json
 import uuid
 import numpy as np
 import tensorflow as tf
 
+from datetime import timedelta
 from flask import Flask, render_template, request, redirect, url_for, session
 from tensorflow import keras
 from PIL import Image
@@ -14,7 +16,10 @@ from werkzeug.security import generate_password_hash, check_password_hash
 
 # Flask application
 app = Flask(__name__)
-app.secret_key = os.environ.get("SECRET_KEY", "plantcare_ai_dev_key")
+app.secret_key = os.environ.get("SECRET_KEY")
+
+if not app.secret_key:
+    raise RuntimeError("SECRET_KEY environment variable is not set.")
 
 # Database configuration
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///plantcare.db"
@@ -87,10 +92,35 @@ with open("data/disease_info.json", "r", encoding="utf-8") as file:
 def register():
 
     if request.method == "POST":
-        name = request.form.get("name")
-        email = request.form.get("email").lower().strip()
-        password = request.form.get("password")
 
+        name = (request.form.get("name") or "").strip()
+        email = (request.form.get("email") or "").lower().strip()
+        password = request.form.get("password") or ""
+
+        # Check empty fields
+        if not name or not email or not password:
+            return render_template(
+                "register.html",
+                error="All fields are required."
+            )
+
+        # Validate email format
+        email_pattern = r"^[\w\.-]+@[\w\.-]+\.\w+$"
+
+        if not re.match(email_pattern, email):
+            return render_template(
+                "register.html",
+                error="Please enter a valid email address."
+            )
+
+        # Validate password length
+        if len(password) < 8:
+            return render_template(
+                "register.html",
+                error="Password must be at least 8 characters long."
+            )
+
+        # Check existing user
         existing_user = User.query.filter_by(email=email).first()
 
         if existing_user:
@@ -99,6 +129,7 @@ def register():
                 error="Email already registered."
             )
 
+        # Hash password
         hashed_password = generate_password_hash(password)
 
         new_user = User(
@@ -114,18 +145,37 @@ def register():
 
     return render_template("register.html")
 
-
 # User Login
 @app.route("/login", methods=["GET", "POST"])
 def login():
 
     if request.method == "POST":
-        email = request.form.get("email").lower().strip()
-        password = request.form.get("password")
 
+        email = (request.form.get("email") or "").lower().strip()
+        password = request.form.get("password") or ""
+
+        # Check empty fields
+        if not email or not password:
+            return render_template(
+                "login.html",
+                error="Email and password are required."
+            )
+
+        # Validate email format
+        email_pattern = r"^[\w\.-]+@[\w\.-]+\.\w+$"
+
+        if not re.match(email_pattern, email):
+            return render_template(
+                "login.html",
+                error="Please enter a valid email address."
+            )
+
+        # Find user
         user = User.query.filter_by(email=email).first()
 
+        # Verify password
         if user and check_password_hash(user.password, password):
+
             session["user_id"] = user.id
             session["user_name"] = user.name
 
@@ -137,7 +187,6 @@ def login():
         )
 
     return render_template("login.html")
-
 
 # User Logout
 @app.route("/logout")
@@ -162,15 +211,34 @@ def history():
         PredictionHistory.date.desc()
     ).all()
 
+    print("DATABASE TIME:", records[0].date if records else "No records")
+
     return render_template(
         "history.html",
-        records=records
+        records=records,
+        timedelta=timedelta
     )
 
 # Create Database Tables
 with app.app_context():
     db.create_all()
 
+    old_records = PredictionHistory.query.all()
+
+    for record in old_records:
+        if record.image_path.startswith("static/uploads\\"):
+            record.image_path = record.image_path.replace(
+                "static/uploads\\",
+                "uploads/"
+            )
+        elif record.image_path.startswith("static/uploads/"):
+            record.image_path = record.image_path.replace(
+                "static/",
+                "",
+                1
+            )
+
+    db.session.commit()
 # Home page
 @app.route("/")
 def home():
@@ -271,9 +339,8 @@ def predict():
                 user_id=session["user_id"],
                 disease=disease,
                 confidence=round(confidence, 2),
-                image_path=upload_path
+                image_path=f"uploads/{filename}"
             )
-
             db.session.add(history_record)
             db.session.commit()
 
@@ -327,4 +394,4 @@ def result():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=False)

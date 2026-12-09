@@ -133,14 +133,12 @@
         {% if records %}
             {% for record in records %}
                 <div class="history-card">
-                    <img src="{{ url_for('static', filename=record.image_path.replace('static/', '')) }}"
+                    <img src="{{ url_for('static', filename=record.image_path) }}"
                          alt="Plant leaf">
-
                     <div class="details">
                         <h3>{{ record.disease }}</h3>
                         <p><strong>Confidence:</strong> {{ record.confidence }}%</p>
-                        <p><strong>Date:</strong> {{ record.date.strftime('%d-%m-%Y %I:%M %p') }}</p>
-                    </div>
+                        <p><strong>Date:</strong> {{ (record.date + timedelta(hours=5, minutes=30)).strftime('%d-%m-%Y %I:%M %p') }}</p>                    </div>
                 </div>
             {% endfor %}
         {% else %}

@@ -5,7 +5,7 @@ import seaborn as sns
 import json
 
 # Paths
-LOG_PATH = "model/training_log.csv"
+LOG_PATH = "model/fine_tuning_log.csv"
 CM_PATH = "reports/results/confusion_matrix.csv"
 CLASS_PATH = "model/class_names.json"
 

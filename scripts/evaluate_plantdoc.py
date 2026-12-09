@@ -68,11 +68,11 @@ for folder, actual_class in valid_classes.items():
     folder_path = os.path.join(DATA_DIR, folder)
     actual_index = model_classes.index(actual_class)
 
-    image_paths = [
-        os.path.join(folder_path, filename)
-        for filename in os.listdir(folder_path)
-        if filename.lower().endswith((".jpg", ".jpeg", ".png", ".bmp"))
-    ]
+    image_paths = sorted([
+    os.path.join(folder_path, filename)
+    for filename in os.listdir(folder_path)
+    if filename.lower().endswith((".jpg", ".jpeg", ".png", ".bmp"))
+])
 
     for start in range(0, len(image_paths), BATCH_SIZE):
 
@@ -102,17 +102,17 @@ for folder, actual_class in valid_classes.items():
 # Calculate metrics
 accuracy = accuracy_score(y_true, y_pred)
 
-evaluated_indices = sorted(set(y_true))
+report_indices = sorted(set(y_true) | set(y_pred))
 
-evaluated_class_names = [
-    model_classes[i] for i in evaluated_indices
+report_class_names = [
+    model_classes[i] for i in report_indices
 ]
 
 report = classification_report(
     y_true,
     y_pred,
-    labels=evaluated_indices,
-    target_names=evaluated_class_names,
+    labels=report_indices,
+    target_names=report_class_names,
     zero_division=0
 )
 

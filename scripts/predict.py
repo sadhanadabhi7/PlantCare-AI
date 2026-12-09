@@ -5,7 +5,7 @@ import tensorflow as tf
 from tensorflow import keras
 from PIL import Image
 
-MODEL_PATH = "model/best_model.keras"
+MODEL_PATH = "model/fine_tuned_best_model.keras"
 CLASS_PATH = "model/class_names.json"
 
 IMG_SIZE = 224
